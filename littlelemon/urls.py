@@ -17,7 +17,7 @@ Including another URLconf
 from django.contrib import admin
 from django.urls import include, path
 from rest_framework.routers import DefaultRouter
-
+from django.views.generic import RedirectView
 from restaurant import views
 
 router = DefaultRouter()
@@ -29,4 +29,5 @@ urlpatterns = [
     path('restaurant/booking/', include(router.urls)),
     path('auth/', include('djoser.urls')),
     path('auth/', include('djoser.urls.authtoken')),
+    path('', RedirectView.as_view(url='/restaurant/', permanent=False)),
 ]
