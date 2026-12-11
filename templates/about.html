@@ -1,0 +1,32 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>About | Little Lemon</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+
+<body>
+    <header>
+        <h1>About Little Lemon</h1>
+    </header>
+
+    <main>
+        <h2>Our Story</h2>
+
+        <p>
+            Little Lemon is a family-owned Mediterranean restaurant
+            based in Chicago, Illinois.
+        </p>
+
+        <p>
+            We focus on traditional recipes served with a modern twist,
+            bringing together Italian, Greek, and Turkish cuisine.
+        </p>
+
+        <a href="{% url 'index' %}">Back to Home</a>
+    </main>
+</body>
+</html>

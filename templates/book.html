@@ -1,0 +1,30 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Book a Table | Little Lemon</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+
+<body>
+    <header>
+        <h1>Reserve Your Table</h1>
+    </header>
+
+    <main>
+        <form method="POST">
+            {% csrf_token %}
+
+            {{ form.as_p }}
+
+            <button type="submit">Confirm Booking</button>
+        </form>
+
+        <p>
+            <a href="{% url 'index' %}">Back to Home</a>
+        </p>
+    </main>
+</body>
+</html>

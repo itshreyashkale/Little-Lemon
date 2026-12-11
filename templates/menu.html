@@ -1,0 +1,25 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Menu | Little Lemon</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+    <h1>Our Menu</h1>
+
+    {% for item in menu_items %}
+        <article>
+            <h2>{{ item.Title }}</h2>
+            <p>Price: {{ item.Price }}</p>
+            <p>Available: {{ item.Inventory }}</p>
+        </article>
+    {% empty %}
+        <p>No menu items are currently available.</p>
+    {% endfor %}
+
+    <a href="{% url 'index' %}">Back to Home</a>
+</body>
+</html>
