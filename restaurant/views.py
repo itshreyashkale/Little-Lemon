@@ -82,7 +82,7 @@ def book(request):
 
             return render(
                 request,
-                "booking_success.html",
+                "book_success.html",
                 {"name": form.cleaned_data["name"]},
             )
 
