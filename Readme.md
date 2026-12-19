@@ -4,7 +4,26 @@ A restaurant management and table booking web application built using **Python, 
 
 Little Lemon allows customers to explore restaurant menu items and book tables online. It also provides RESTful APIs for managing menu items and reservations, along with authentication and an administrative dashboard.
 
-![alt text](image.png)
+## Website previews
+
+The following screenshots show the refreshed layouts for the main pages. They are local UI previews; live menu content depends on the Django database configured in your environment.
+
+### Home
+
+![Little Lemon home page preview](docs/screenshots/home.webp)
+
+### About
+
+![Little Lemon about page preview](docs/screenshots/about.webp)
+
+### Menu
+
+![Little Lemon menu page preview](docs/screenshots/menu.webp)
+
+### Book a table
+
+![Little Lemon booking page preview](docs/screenshots/booking.webp)
+
 ---
 
 ## 📌 Project Overview
