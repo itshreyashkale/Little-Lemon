@@ -10,7 +10,7 @@ The following screenshots show the refreshed layouts for the main pages. They ar
 
 ### Home
 
-![Little Lemon home page preview](docs/screenshots/home.webp)
+![Little Lemon home page visual preview](docs/screenshots/home.svg)
 
 ### About
 
