@@ -43,3 +43,19 @@ class MenuViewTest(TestCase):
 
         self.assertEqual(response.status_code, 200)
         self.assertEqual(response.data, serializer.data)
+
+
+class BookingPageTest(TestCase):
+    def test_valid_booking_renders_confirmation_page(self):
+        response = self.client.post(
+            "/restaurant/book/",
+            {
+                "name": "Alex",
+                "number_of_guests": 2,
+                "booking_date": "2027-01-15T19:30",
+            },
+        )
+
+        self.assertEqual(response.status_code, 200)
+        self.assertTemplateUsed(response, "book_success.html")
+        self.assertContains(response, "Thank you, Alex!")
