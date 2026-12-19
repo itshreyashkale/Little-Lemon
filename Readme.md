@@ -6,7 +6,7 @@ Little Lemon allows customers to explore restaurant menu items and book tables o
 
 ## Website previews
 
-The following screenshots show the refreshed layouts for the main pages. They are local UI previews; live menu content depends on the Django database configured in your environment.
+The page previews show the refreshed layouts. The Home image is a simple SVG layout preview; the other three are page captures. Menu items are loaded from the Django database.
 
 ### Home
 
@@ -117,7 +117,7 @@ littlelemon/
 │   │   ├── about.html
 │   │   ├── menu.html
 │   │   ├── book.html
-│   │   └── booking_success.html
+│   │   └── book_success.html
 │   │
 │   ├── tests/
 │   │   ├── __init__.py
