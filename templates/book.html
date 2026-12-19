@@ -1,30 +1,67 @@
 {% load static %}
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Book a Table at Little Lemon, a family-owned Mediterranean restaurant in Chicago.">
     <title>Book a Table | Little Lemon</title>
+    <link rel="shortcut icon" type="image/png" href="{% static 'img/favicon.ico' %}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Karla:wght@400;500;600;700&family=Markazi+Text:wght@500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="{% static 'css/style.css' %}">
 </head>
-
 <body>
-    <header>
-        <h1>Reserve Your Table</h1>
+    <header class="site-header">
+        <a href="{% url 'index' %}" aria-label="Little Lemon home"><img class="site-logo" src="{% static 'img/logo.png' %}" alt="Little Lemon Restaurant"></a>
     </header>
+    <nav class="site-nav" aria-label="Main navigation">
+        <ul>
+            <li><a href="{% url 'index' %}">Home</a></li>
+            <li><a href="{% url 'about' %}">About</a></li>
+            <li><a href="{% url 'menu' %}">Menu</a></li>
+            <li><a href="{% url 'book' %}" aria-current="page">Book a table</a></li>
+        </ul>
+    </nav>
 
-    <main>
-        <form method="POST">
-            {% csrf_token %}
+    <main class="site-container">
+        <section class="page-banner">
+            <p class="page-eyebrow">Your table is waiting</p>
+            <h1>Reserve Your Table</h1>
+            <p>Share a few details and send us your preferred date and time.</p>
+        </section>
 
-            {{ form.as_p }}
+        <section class="booking-layout">
+            <aside class="booking-aside">
+                <p class="page-eyebrow">Come hungry, leave happy</p>
+                <h2>Make it a Little Lemon moment.</h2>
+                <p>Join us for a relaxed meal inspired by Italian, Greek, and Turkish flavours.</p>
+                <ul>
+                    <li>Mon – Fri: 2pm – 10pm</li>
+                    <li>Sat: 2pm – 11pm</li>
+                    <li>Sun: 2pm – 9pm</li>
+                </ul>
+            </aside>
 
-            <button type="submit">Confirm Booking</button>
-        </form>
-
-        <p>
-            <a href="{% url 'index' %}">Back to Home</a>
-        </p>
+            <section class="booking-panel">
+                <h2>Reservation details</h2>
+                <p>Complete the form below to request your table.</p>
+                <form class="booking-form" method="POST">
+                    {% csrf_token %}
+                    {{ form.non_field_errors }}
+                    {{ form.as_p }}
+                    <button type="submit">Confirm booking</button>
+                </form>
+            </section>
+        </section>
     </main>
+
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <img src="{% static 'img/logo_footer.png' %}" alt="Little Lemon">
+            <p>© {% now "Y" %} Little Lemon · Chicago, Illinois</p>
+        </div>
+    </footer>
 </body>
 </html>

@@ -1,25 +1,76 @@
 {% load static %}
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Menu at Little Lemon, a family-owned Mediterranean restaurant in Chicago.">
     <title>Menu | Little Lemon</title>
+    <link rel="shortcut icon" type="image/png" href="{% static 'img/favicon.ico' %}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Karla:wght@400;500;600;700&family=Markazi+Text:wght@500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="{% static 'css/style.css' %}">
 </head>
 <body>
-    <h1>Our Menu</h1>
+    <header class="site-header">
+        <a href="{% url 'index' %}" aria-label="Little Lemon home"><img class="site-logo" src="{% static 'img/logo.png' %}" alt="Little Lemon Restaurant"></a>
+    </header>
+    <nav class="site-nav" aria-label="Main navigation">
+        <ul>
+            <li><a href="{% url 'index' %}">Home</a></li>
+            <li><a href="{% url 'about' %}">About</a></li>
+            <li><a href="{% url 'menu' %}" aria-current="page">Menu</a></li>
+            <li><a href="{% url 'book' %}">Book a table</a></li>
+        </ul>
+    </nav>
 
-    {% for item in menu_items %}
-        <article>
-            <h2>{{ item.Title }}</h2>
-            <p>Price: {{ item.Price }}</p>
-            <p>Available: {{ item.Inventory }}</p>
-        </article>
-    {% empty %}
-        <p>No menu items are currently available.</p>
-    {% endfor %}
+    <main class="site-container">
+        <section class="page-banner">
+            <p class="page-eyebrow">Fresh from our kitchen</p>
+            <h1>Our Menu</h1>
+            <p>Browse the dishes currently listed at Little Lemon.</p>
+        </section>
 
-    <a href="{% url 'index' %}">Back to Home</a>
+        <section class="menu-panel">
+            <div class="menu-heading">
+                <div>
+                    <p class="page-eyebrow">Made for sharing</p>
+                    <h2>Something delicious awaits</h2>
+                </div>
+                <p>Prices are shown as listed in our menu.</p>
+            </div>
+
+            {% if menu_items %}
+                <div class="menu-grid">
+                    {% for item in menu_items %}
+                        <article class="menu-item">
+                            <div>
+                                <h2>{{ item.Title }}</h2>
+                                {% if item.Inventory > 0 %}
+                                    <span class="inventory-note">Available today</span>
+                                {% else %}
+                                    <span class="inventory-note">Currently unavailable</span>
+                                {% endif %}
+                            </div>
+                            <span class="menu-price">{{ item.Price }}</span>
+                        </article>
+                    {% endfor %}
+                </div>
+            {% else %}
+                <div class="empty-menu">
+                    <h2>Our menu is being refreshed</h2>
+                    <p>Please check back soon for the latest dishes.</p>
+                </div>
+            {% endif %}
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <img src="{% static 'img/logo_footer.png' %}" alt="Little Lemon">
+            <p>© {% now "Y" %} Little Lemon · Chicago, Illinois</p>
+        </div>
+    </footer>
 </body>
 </html>

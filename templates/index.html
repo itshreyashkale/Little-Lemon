@@ -1,188 +1,79 @@
 {% load static %}
-
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <meta charset="utf-8">
+    <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-
-    <title>Little Lemon | Mediterranean Restaurant</title>
-
-    <meta
-        name="description"
-        content="Little Lemon is a family-owned Mediterranean restaurant serving traditional recipes with a modern twist."
-    >
-
-    <meta
-        name="author"
-        content="Little Lemon Restaurant, Chicago, Illinois"
-    >
-
-    <!-- Favicon -->
-    <link
-        rel="shortcut icon"
-        type="image/png"
-        href="{% static 'img/favicon.ico' %}"
-    >
-
-    <!-- Stylesheet -->
-    <link
-        rel="stylesheet"
-        href="{% static 'css/style.css' %}"
-    >
-
-    <!-- Google Fonts -->
+    <meta name="description" content="Mediterranean Restaurant at Little Lemon, a family-owned Mediterranean restaurant in Chicago.">
+    <title>Mediterranean Restaurant | Little Lemon</title>
+    <link rel="shortcut icon" type="image/png" href="{% static 'img/favicon.ico' %}">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
-    <link
-        href="https://fonts.googleapis.com/css2?family=Karla&family=Markazi+Text:wght@500&display=swap"
-        rel="stylesheet"
-    >
+    <link href="https://fonts.googleapis.com/css2?family=Karla:wght@400;500;600;700&family=Markazi+Text:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
 </head>
-
 <body>
-
-    <!-- Header -->
-    <header>
-        <img
-            src="{% static 'img/logo.png' %}"
-            alt="Little Lemon Restaurant Logo"
-        >
+    <header class="site-header">
+        <a href="{% url 'index' %}" aria-label="Little Lemon home"><img class="site-logo" src="{% static 'img/logo.png' %}" alt="Little Lemon Restaurant"></a>
     </header>
-
-    <!-- Navigation -->
-    <nav>
+    <nav class="site-nav" aria-label="Main navigation">
         <ul>
-            <li>
-                <a href="{% url 'index' %}">Home</a>
-            </li>
-
-            <li>
-                <a href="{% url 'about' %}">About</a>
-            </li>
-
-            <li>
-                <a href="{% url 'menu' %}">Menu</a>
-            </li>
-
-            <li>
-                <a href="{% url 'book' %}">Book</a>
-            </li>
+            <li><a href="{% url 'index' %}" aria-current="page">Home</a></li>
+            <li><a href="{% url 'about' %}">About</a></li>
+            <li><a href="{% url 'menu' %}">Menu</a></li>
+            <li><a href="{% url 'book' %}">Book a table</a></li>
         </ul>
     </nav>
 
-    <!-- Hero Section -->
-    <section>
-        <article id="hero">
+    <main class="site-container">
+        <section id="hero" aria-labelledby="hero-title">
+            <div class="hero-copy">
+                <p class="eyebrow">A little taste of the Mediterranean</p>
+                <h1 id="hero-title">SPECIAL OFFER</h1>
+                <p><span class="offer">30% Off This Weekend</span><br>Gather around the table for fresh flavours and family favourites.</p>
+                <a href="{% url 'book' %}" class="button">Book your table</a>
+            </div>
+        </section>
 
-            <h1 class="heading_shadow">
-                SPECIAL OFFER
-            </h1>
+        <section class="content-grid" aria-label="Restaurant highlights">
+            <article class="feature-card">
+                <img src="{% static 'img/Grill.jpg' %}" alt="Mediterranean grilled dish">
+                <div class="feature-card-content">
+                    <h2>Our New Menu</h2>
+                    <p>Explore seasonal dishes inspired by Italian, Greek, and Turkish cooking.</p>
+                    <a class="text-link" href="{% url 'menu' %}">Explore the menu</a>
+                </div>
+            </article>
 
-            <p>
-                30% Off This Weekend
-            </p>
+            <article class="feature-card">
+                <img src="{% static 'img/salad.jpg' %}" alt="Fresh Mediterranean salad">
+                <div class="feature-card-content">
+                    <h2>Make a Reservation</h2>
+                    <p>Planning a meal with friends or family? Save a seat at Little Lemon.</p>
+                    <a class="text-link" href="{% url 'book' %}">Book a table</a>
+                </div>
+            </article>
 
-            <a href="{% url 'book' %}" class="cta">
-                Book now
-            </a>
+            <article class="feature-card">
+                <img src="{% static 'img/head_chef.jpg' %}" alt="Little Lemon chef">
+                <div class="feature-card-content">
+                    <h2>Opening Hours</h2>
+                    <p>We're here for your next Mediterranean meal, seven days a week.</p>
+                    <ul>
+                        <li>Mon – Fri: 2pm – 10pm</li>
+                        <li>Sat: 2pm – 11pm</li>
+                        <li>Sun: 2pm – 9pm</li>
+                    </ul>
+                </div>
+            </article>
+        </section>
+    </main>
 
-        </article>
-    </section>
-
-    <!-- Restaurant Information -->
-    <section>
-
-        <!-- Menu Section -->
-        <article>
-
-            <h2>Our New Menu</h2>
-
-            <img
-                src="{% static 'img/grill.jpg' %}"
-                alt="Grilled food from the Little Lemon menu"
-            >
-
-            <p>
-                Our menu consists of 12-15 seasonal items based on
-                Italian, Greek, and Turkish culture.
-            </p>
-
-            <p>
-                <a href="{% url 'menu' %}">
-                    See our new menu
-                </a>
-            </p>
-
-        </article>
-
-        <!-- Booking Section -->
-        <article>
-
-            <h2>Book a table</h2>
-
-            <img
-                src="{% static 'img/salad.jpg' %}"
-                alt="Fresh Mediterranean salad"
-            >
-
-            <p>
-                Reserve your table for an Italian, Greek,
-                and Turkish dining experience.
-            </p>
-
-            <p>
-                <a href="{% url 'book' %}">
-                    Book your table now
-                </a>
-            </p>
-
-        </article>
-
-        <!-- Opening Hours -->
-        <article>
-
-            <h2>Opening Hours</h2>
-
-            <img
-                src="{% static 'img/head_chef.jpg' %}"
-                alt="Little Lemon restaurant chef"
-            >
-
-            <p>
-                The Little Lemon Restaurant is open 7 days a week,
-                except for public holidays.
-            </p>
-
-            <ul>
-                <li>Mon - Fri: 2pm - 10pm</li>
-                <li>Sat: 2pm - 11pm</li>
-                <li>Sun: 2pm - 9pm</li>
-            </ul>
-
-        </article>
-
-    </section>
-
-    <!-- Footer -->
-    <footer>
-
-        <article>
-            <img
-                src="{% static 'img/logo_footer.png' %}"
-                alt="Little Lemon Footer Logo"
-            >
-        </article>
-
-        <article>
-            <p>
-                Copyright {% now "Y" %} Little Lemon
-            </p>
-        </article>
-
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <img src="{% static 'img/logo_footer.png' %}" alt="Little Lemon">
+            <p>© {% now "Y" %} Little Lemon · Chicago, Illinois</p>
+        </div>
     </footer>
-
 </body>
 </html>
